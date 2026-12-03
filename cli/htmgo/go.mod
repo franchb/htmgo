@@ -3,7 +3,7 @@ module github.com/franchb/htmgo/cli/htmgo/v2
 go 1.27.0
 
 require (
-	github.com/bmatcuk/doublestar/v4 v4.10.4
+	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261123191958-07270a1d05fe
 	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261123191958-07270a1d05fe
 	github.com/fsnotify/fsnotify v1.10.1
