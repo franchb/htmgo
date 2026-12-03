@@ -3,7 +3,7 @@ module simpleauth
 go 1.27.0
 
 require (
-	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261123191958-07270a1d05fe
+	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261203063310-dc43662b24f4
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/mattn/go-sqlite3 v1.14.52
 	golang.org/x/crypto v0.59.0

@@ -3,7 +3,7 @@ module github.com/franchb/htmgo/extensions/websocket/v2
 go 1.27.0
 
 require (
-	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261123191958-07270a1d05fe
+	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261203063310-dc43662b24f4
 	github.com/gobwas/ws v1.5.0
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/puzpuzpuz/xsync/v3 v3.5.1

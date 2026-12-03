@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	entgo.io/ent v0.14.6
-	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261123191958-07270a1d05fe
+	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261203063310-dc43662b24f4
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/google/uuid v1.6.0
 	github.com/mattn/go-sqlite3 v1.14.52
