@@ -1,3 +1,3 @@
 # Temporary CI check
 
-Waiting for a GitHub App commit.
+GitHub App commit for automatic PR checks.
