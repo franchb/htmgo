@@ -4,8 +4,8 @@ go 1.27.5
 
 require (
 	github.com/bmatcuk/doublestar/v4 v4.10.7
-	github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d
-	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214104751-c8896013b40d
+	github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214115438-6794fdba0f50
+	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214115438-6794fdba0f50
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/mod v0.43.0
