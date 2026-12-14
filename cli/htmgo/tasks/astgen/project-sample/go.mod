@@ -2,7 +2,7 @@ module astgen-project-sample
 
 go 1.27.0
 
-require github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214102145-d283e3f229a0
+require github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49
 
 require (
 	github.com/gofiber/fiber/v3 v3.7.0 // indirect
