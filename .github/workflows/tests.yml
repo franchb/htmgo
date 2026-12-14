@@ -206,8 +206,7 @@ jobs:
       startsWith(github.head_ref, 'dependabot/npm_and_yarn/framework/assets/js/') &&
       needs.js.outputs.bundle-id != ''
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    permissions: {}
     steps:
       # This job never checks out or runs the PR's code.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -215,9 +214,19 @@ jobs:
           artifact-ids: ${{ needs.js.outputs.bundle-id }}
           merge-multiple: true
 
+      # An App-authored commit triggers ordinary PR checks without an approval prompt.
+      # Omitting owner and repositories scopes the token to this repository.
+      - name: Create a GitHub App token for the bundle commit
+        id: bundle-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BUNDLE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BUNDLE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Commit both copies if the PR head is unchanged
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.bundle-token.outputs.token }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail

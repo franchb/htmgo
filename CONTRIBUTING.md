@@ -107,8 +107,9 @@ both copies of `htmgo.js` when the build changes them.
 For Dependabot PRs under `framework/assets/js`, the [Tests workflow](.github/workflows/tests.yml)
 commits both bundles to the PR branch if the build changes them and the JS
 tests pass. The commit uses `[dependabot skip]` so Dependabot can still rebase.
-If GitHub shows **Approve workflows to run** after the commit, a maintainer
-with write access can approve the checks on the new head.
+The workflow uses a [GitHub App](#github-app-for-bundle-commits) to create
+the commit so [GitHub starts PR checks automatically](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+Only Dependabot can trigger the writer, so the App's commit cannot start a loop.
 
 Alpine.js is a development dependency for compatibility tests. Apps load it
 separately. When upgrading it, update the CDN URLs in the
@@ -125,6 +126,31 @@ go install golang.org/x/vuln/cmd/govulncheck@latest
 
 Tests use `stretchr/testify` (`assert`, `require`) and `t.Parallel()`
 where possible. Add a regression test with every bug fix.
+
+### GitHub App for bundle commits
+
+A maintainer sets this up once per repository. Contributors can build and
+test the client without App credentials.
+
+1. [Register a GitHub App](https://github.com/settings/apps/new) on the repository owner's account.
+   Use the repository URL as the homepage. Leave callback and setup URLs blank,
+   disable **Webhook → Active**, and select **Only on this account**.
+   Grant **Repository permissions → Contents → Read and write**. Leave other
+   permissions at their defaults and subscribe to no events.
+2. Choose **Install App**, then **Install** next to the repository owner.
+   Choose **Only select repositories**, select just this repository and click **Install**.
+3. Copy the App's **Client ID** into the repository variable `BUNDLE_APP_CLIENT_ID`
+   under **Settings → Secrets and variables → Actions → Variables**.
+4. In the App settings, open **Credentials → Key pairs → New key**.
+   Save the complete downloaded PEM, including the first and last lines,
+   as `BUNDLE_APP_PRIVATE_KEY` under **Settings → Secrets and variables → Dependabot**.
+   [Dependabot-triggered workflows use their own secret store](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions).
+   Keep the key out of Git, logs and PRs.
+
+On the next Dependabot update that changes the bundle, check that the App
+commits both copies of `htmgo.js` and that **Tests** runs on the new commit
+with **Commit rebuilt Dependabot bundles** skipped. If credentials are missing,
+the writer fails instead of falling back to the workflow token.
 
 ## Commits and pull requests
 
