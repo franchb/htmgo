@@ -3,7 +3,7 @@ module hackernews
 go 1.27.0
 
 require (
-	github.com/franchb/htmgo/framework/v2 v2.1.5-0.20261203063310-dc43662b24f4
+	github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214102145-d283e3f229a0
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/microcosm-cc/bluemonday v1.0.27
 )
