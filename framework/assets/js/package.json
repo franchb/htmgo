@@ -7,6 +7,7 @@
     "build": "tsup --minify --config ./tsup.config.ts",
     "tailwind:watch": "npx tailwindcss -i ./input.css -o ./output.css --watch",
     "pretty": "prettier --write .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -20,6 +21,7 @@
     "@swc/core": "^1.16.22",
     "@types/node": "^26.6.11",
     "@vitest/ui": "^5.1.1",
+    "alpinejs": "3.17.6",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.2",
     "shiki": "^4.6.0",

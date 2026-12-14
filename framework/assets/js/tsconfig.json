@@ -3,9 +3,9 @@
     "target": "ES6",
     "module": "es6",
     "lib": ["es6", "dom"],
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noEmit": true,
-    "downlevelIteration": true,
+    "skipLibCheck": true,
     "esModuleInterop": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true

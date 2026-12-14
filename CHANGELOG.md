@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The minimal example now serves the same htmx 4 bundle as the framework. URL triggers, query parameter swaps, validation responses and mutation-error handlers work with the htmx 4 API.
+- Alpine observation resumes after a cancelled swap. The setup examples and compatibility tests use Alpine.js 3.17.6.
 - Corrected v2 imports, route registration, cache configuration and Go examples in the documentation and the bundled agent skill.
 - Fixed the mobile menu and the clock preview on the static documentation site.
 - The starter app serves embedded JavaScript and CSS when its production binary runs outside the project directory.

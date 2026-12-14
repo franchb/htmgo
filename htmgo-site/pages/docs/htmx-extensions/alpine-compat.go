@@ -42,7 +42,7 @@ const AlpineLoadingExample = `
 h.Head(
 	h.Script("/public/htmgo.js"),
 	h.Tag("script",
-		h.Src("https://unpkg.com/alpinejs@3.15.11/dist/cdn.min.js"),
+		h.Src("https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"),
 		h.Attribute("defer", ""),
 	),
 )

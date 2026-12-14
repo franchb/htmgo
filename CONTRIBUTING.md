@@ -93,12 +93,28 @@ JS extensions (htmx 4, vitest):
 ```bash
 cd framework/assets/js
 npm ci
-npm test         # vitest run
-npm run build    # tsup -> framework/assets/dist/htmgo.js
+npm run typecheck
+npm run build
+npm test
 ```
 
-Rebuild and commit `framework/assets/dist/htmgo.js` when you change the
-TypeScript sources.
+Keep exact versions of `htmx.org` and `alpinejs` in the [JS manifest](framework/assets/js/package.json).
+Check the [htmx releases](https://github.com/bigskysoftware/htmx/releases) before upgrading.
+The npm `latest` tag can point to an older major than the framework uses.
+The build bundles htmx and copies the result to the minimal example. Commit
+both copies of `htmgo.js` when the build changes them.
+
+For Dependabot PRs under `framework/assets/js`, the [Tests workflow](.github/workflows/tests.yml)
+commits both bundles to the PR branch if the build changes them and the JS
+tests pass. The commit uses `[dependabot skip]` so Dependabot can still rebase.
+If GitHub shows **Approve workflows to run** after the commit, a maintainer
+with write access can approve the checks on the new head.
+
+Alpine.js is a development dependency for compatibility tests. Apps load it
+separately. When upgrading it, update the CDN URLs in the
+[Alpine example](htmgo-site/pages/docs/htmx-extensions/alpine-compat.go) and
+[agent guidance](.claude/skills/htmgo-guidance/SKILL.md). The tests check
+those URLs and run the shipped scripts together.
 
 Also run before opening a PR:
 

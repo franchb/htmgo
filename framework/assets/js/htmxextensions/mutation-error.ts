@@ -2,31 +2,26 @@ import htmx from "htmx.org";
 
 const mutationMethods = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-// The v2 extension broadcast htmx:onMutationError to every element carrying
-// the hx-on::onMutationError / hx-on::on-mutation-error attribute, not just
-// the request element.  htmx 4's trigger-children does not fan out this
-// htmgo-custom event, and descendants of the request element (e.g. a submit
-// button inside a form) would otherwise never see it — so we replicate the
-// v2 broadcast semantics here.
-const HX_ON_ATTRS = [
-  "hx-on::onMutationError",
-  "hx-on::on-mutation-error",
-];
+// HTML lowercases attribute names. htmx 4 listens for the literal suffix
+// of hx-on::, while JS listeners still use the original camelCase event.
+const handlerNames = ["onmutationerror", "on-mutation-error"];
 
-function broadcast(status: number, exclude?: Element) {
-  const seen = new Set<Element>();
-  for (const attr of HX_ON_ATTRS) {
-    const selector = `[${CSS.escape(attr)}]`;
-    document.querySelectorAll(selector).forEach((el) => {
-      if (seen.has(el)) return;
-      // htmx.trigger dispatches bubbling CustomEvents, so ancestors of the
-      // excluded element already receive the event via bubbling — skip them
-      // here to avoid double-firing their hx-on listeners.
-      if (exclude && (el === exclude || el.contains(exclude))) return;
-      seen.add(el);
-      htmx.trigger(el as HTMLElement, "htmx:onMutationError", { status, elt: el });
-    });
-  }
+function broadcast(status: number, source: Element) {
+  const selector = handlerNames
+    .map((name) => `[${CSS.escape("hx-on::" + name)}]`)
+    .join(",");
+  document.querySelectorAll(selector).forEach((el) => {
+    const detail = { status, elt: el };
+    // The source event already bubbles to ancestors. Keep extra deliveries local.
+    if (!el.contains(source)) {
+      htmx.trigger(el, "htmx:onMutationError", detail, false);
+    }
+    for (const name of handlerNames) {
+      if (el.hasAttribute("hx-on::" + name)) {
+        htmx.trigger(el, "htmx:" + name, detail, false);
+      }
+    }
+  });
 }
 
 htmx.registerExtension("mutation-error", {
