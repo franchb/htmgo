@@ -4,3 +4,5 @@ node_modules
 .idea
 __htmgo
 dist
+/minimal-htmgo
+/minimal-htmgo.exe
