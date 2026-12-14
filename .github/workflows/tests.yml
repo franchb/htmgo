@@ -137,10 +137,20 @@ jobs:
   js:
     name: js (framework/assets/js)
     runs-on: ubuntu-latest
+    env:
+      UPDATE_BUNDLES: >-
+        ${{ github.actor == 'dependabot[bot]' &&
+            github.event.pull_request.user.login == 'dependabot[bot]' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            startsWith(github.head_ref, 'dependabot/npm_and_yarn/framework/assets/js/') }}
+    outputs:
+      bundle-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Only commit output built from the PR head, never from a synthetic merge.
+          ref: ${{ env.UPDATE_BUNDLES == 'true' && github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Set up Node
@@ -159,8 +169,68 @@ jobs:
         run: |
           npm run typecheck
           npm run build
-          git diff --exit-code --stat -- ../dist/htmgo.js ../../../examples/minimal-htmgo/public/htmgo.js
 
       - name: vitest
         working-directory: framework/assets/js
         run: npm test
+
+      - name: Check for stale bundles
+        id: bundles
+        run: |
+          git diff --exit-code --stat -- framework/assets/dist/htmgo.js examples/minimal-htmgo/public/htmgo.js || {
+            status=$?
+            if [[ "$status" != 1 || "$UPDATE_BUNDLES" != true ]]; then exit "$status"; fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          }
+
+      # The bundle tests verify that both files have identical bytes.
+      - name: Save the tested bundle for Dependabot
+        id: upload
+        if: steps.bundles.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: htmgo-js-${{ github.run_attempt }}
+          path: framework/assets/dist/htmgo.js
+          if-no-files-found: error
+          retention-days: 1
+
+  commit-bundles:
+    name: Commit rebuilt Dependabot bundles
+    needs: js
+    # Recheck the event independently of any outputs from the npm build.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/framework/assets/js/') &&
+      needs.js.outputs.bundle-id != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # This job never checks out or runs the PR's code.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.js.outputs.bundle-id }}
+          merge-multiple: true
+
+      - name: Commit both copies if the PR head is unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test -s htmgo.js
+          jq -n --rawfile bundle htmgo.js '{
+            query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }",
+            variables: {input: {
+              branch: {repositoryNameWithOwner: env.GITHUB_REPOSITORY, branchName: env.GITHUB_HEAD_REF},
+              expectedHeadOid: env.PR_HEAD,
+              message: {headline: "build(js): rebuild htmgo bundles [dependabot skip]"},
+              fileChanges: {additions: ([
+                "framework/assets/dist/htmgo.js",
+                "examples/minimal-htmgo/public/htmgo.js"
+              ] | map({path: ., contents: ($bundle | @base64)}))}
+            }}
+          }' | gh api graphql --input - --jq '.data.createCommitOnBranch.commit.url'

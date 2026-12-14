@@ -104,6 +104,12 @@ The npm `latest` tag can point to an older major than the framework uses.
 The build bundles htmx and copies the result to the minimal example. Commit
 both copies of `htmgo.js` when the build changes them.
 
+For Dependabot PRs under `framework/assets/js`, the [Tests workflow](.github/workflows/tests.yml)
+commits both bundles to the PR branch if the build changes them and the JS
+tests pass. The commit uses `[dependabot skip]` so Dependabot can still rebase.
+If GitHub shows **Approve workflows to run** after the commit, a maintainer
+with write access can approve the checks on the new head.
+
 Alpine.js is a development dependency for compatibility tests. Apps load it
 separately. When upgrading it, update the CDN URLs in the
 [Alpine example](htmgo-site/pages/docs/htmx-extensions/alpine-compat.go) and
