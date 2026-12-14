@@ -1,6 +1,6 @@
 module github.com/franchb/htmgo/extensions/websocket/v2
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49
@@ -24,8 +24,8 @@ require (
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasthttp v1.81.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect

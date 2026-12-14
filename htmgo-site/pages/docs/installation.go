@@ -14,7 +14,7 @@ func Installation(ctx *h.RequestContext) *h.Page {
 			SubTitle("Prerequisites"),
 			h.Ul(
 				h.Class("list-disc list-inside"),
-				h.Li(Link("Go 1.27 or later", "https://go.dev/doc/install")),
+				h.Li(Link("Go 1.27.5 or later", "https://go.dev/doc/install")),
 				h.Li(Link("Git", "https://git-scm.com/install")),
 			),
 			h.P(

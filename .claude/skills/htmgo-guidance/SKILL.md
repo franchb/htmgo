@@ -11,7 +11,7 @@ description: Use when writing Go code that uses github.com/franchb/htmgo/framewo
 
 htmgo is a lightweight Go web framework for server-rendered sites. The HTML builder composes pages and fragments in Go. The bundled htmx client handles HTTP requests and DOM updates, and Alpine.js is available for client-side state.
 
-- Use Go 1.27.0 or later and import the framework from `github.com/franchb/htmgo/framework/v2`. The HTTP layer uses Fiber v3.
+- Use Go 1.27.5 or later and import the framework from `github.com/franchb/htmgo/framework/v2`. The HTTP layer uses Fiber v3.
 - The client bundle contains htmx 4.0.2. The starter app serves it at `/public/htmgo.js` with the default asset prefix. Apps can load Alpine.js independently. The bundled `alpine-compat` extension checks for Alpine before running its swap hooks. The docs use Alpine.js 3.15.11.
 - The CLI can compile Tailwind CSS when `tailwind: true` is set in `htmgo.yml`. Go asset embedding depends on the application's build and asset setup.
 
@@ -791,7 +791,7 @@ Starter apps wrap routine commands in a `Taskfile.yml`. See `examples/todo-list/
 
 ## 12. Upgrading to v2
 
-- Update the framework and CLI to their `/v2` module paths and build with Go 1.27.0 or later. Use `htmgo generate` followed by `go build ./...` from the app root.
+- Update the framework and CLI to their `/v2` module paths and build with Go 1.27.5 or later. Use `htmgo generate` followed by `go build ./...` from the app root.
 - Port middleware from chi and `net/http` to `func(fiber.Ctx) error`. In htmgo handlers, the Fiber context is available as `ctx.Fiber`.
 - Apply htmx 4's explicit inheritance where needed. Remove `hx-ext` and calls to `h.HxExtension`. Bundled extensions register themselves. Use `hx-ignore` to skip htmx processing and `hx-disable` to disable form controls during a request. Use the colon-form htmx events and read `detail.ctx` when porting custom extensions.
 - Load Alpine v3 separately when the app uses it and add the `[x-cloak]` rule from the Alpine setup section. The htmgo v2 bundle includes `alpine-compat`.
