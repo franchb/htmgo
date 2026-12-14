@@ -147,10 +147,15 @@ test the client without App credentials.
    [Dependabot-triggered workflows use their own secret store](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions).
    Keep the key out of Git, logs and PRs.
 
-On the next Dependabot update that changes the bundle, check that the App
-commits both copies of `htmgo.js` and that **Tests** runs on the new commit
-with **Commit rebuilt Dependabot bundles** skipped. If credentials are missing,
-the writer fails instead of falling back to the workflow token.
+On each Dependabot update to `framework/assets/js`, **Check bundle App authentication**
+mints a read-only token and verifies that it can access only this repository.
+The check runs independently of the JS build. If it fails, check the Client ID,
+the Dependabot secret and the App installation.
+
+GitHub skips **Commit rebuilt Dependabot bundles** when the bundles are unchanged.
+When they change, the writer requests a separate write token only after the
+authentication check and JS tests pass. The App commits both copies of
+`htmgo.js`, then **Tests** runs on the new commit with both App jobs skipped.
 
 ## Commits and pull requests
 
