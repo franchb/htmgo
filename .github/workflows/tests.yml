@@ -194,17 +194,42 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  commit-bundles:
-    name: Commit rebuilt Dependabot bundles
-    needs: js
-    # Recheck the event independently of any outputs from the npm build.
+  check-bundle-app:
+    name: Check bundle App authentication
+    # Check credentials independently of the build, even when the bundle is unchanged.
     if: >-
       github.event_name == 'pull_request' &&
       github.actor == 'dependabot[bot]' &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.head_ref, 'dependabot/npm_and_yarn/framework/assets/js/') &&
-      needs.js.outputs.bundle-id != ''
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/framework/assets/js/')
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Create a read-only installation token
+        id: read-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BUNDLE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BUNDLE_APP_PRIVATE_KEY }}
+          permission-contents: read
+
+      - name: Verify the token is scoped to this repository
+        env:
+          GH_TOKEN: ${{ steps.read-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh api installation/repositories | jq -er --arg repo "$GITHUB_REPOSITORY" '
+            if .total_count == 1 and .repositories[0].full_name == $repo
+            then "Verified access to " + $repo
+            else error("Expected access only to " + $repo)
+            end'
+
+  commit-bundles:
+    name: Commit rebuilt Dependabot bundles
+    needs: [js, check-bundle-app]
+    # The authentication job enforces the Dependabot event and repository checks.
+    if: needs.check-bundle-app.result == 'success' && needs.js.outputs.bundle-id != ''
     runs-on: ubuntu-latest
     permissions: {}
     steps:
