@@ -1,9 +1,9 @@
 github.com/bmatcuk/doublestar/v4 v4.10.7 h1:zcFCzVP2tosKRCXLXISX2dQ9YWXAvB3u7bhc1CDLc64=
 github.com/bmatcuk/doublestar/v4 v4.10.7/go.mod h1:xBQ8jztBU6kakFMg+8WGxn0c6z1fTSPVIjEY1Wr7jzc=
-github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49 h1:bIph6XOLDJWgzHqRyL11NwqXLoovz6nTPBY9/aPbgDY=
-github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49/go.mod h1:w7QujQzigzRyY+LzRjZfUSMJUct4++yHu0uKFHlE59w=
-github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214103327-fe1901b71f49 h1:3bMiDLFWuUZUQbHt858szY9NkPzRiH/ezO2jX3cyOHY=
-github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214103327-fe1901b71f49/go.mod h1:4O3UR3BZSJUMb2YvUXVv5Iz5nf3qgzAz5W1KyPlC3uM=
+github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d h1:cjYzODY/XwmewqySkXH5DqpPy2z7HPiuu5qCTzGuxKQ=
+github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d/go.mod h1:17Ma5CyPr9CnXxAPusV0sUJXkSi9zz9Pp+uPEDf4yKQ=
+github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214104751-c8896013b40d h1:2v6Gr083eaKfi/QFLpsMvUbi6EnmIkBoAdG+QHYhUds=
+github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214104751-c8896013b40d/go.mod h1:FPVI6dE/k9PgLZD11ZKpsQBXOKrZmVNB5SlzXmlbT0w=
 github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
 github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
 github.com/fxamacker/cbor/v2 v2.10.0 h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=

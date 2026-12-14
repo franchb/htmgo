@@ -3,7 +3,7 @@ module chat
 go 1.27.5
 
 require (
-	github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49
+	github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/google/uuid v1.6.0
 	github.com/mattn/go-sqlite3 v1.14.52

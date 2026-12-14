@@ -1,5 +1,5 @@
-github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49 h1:bIph6XOLDJWgzHqRyL11NwqXLoovz6nTPBY9/aPbgDY=
-github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49/go.mod h1:w7QujQzigzRyY+LzRjZfUSMJUct4++yHu0uKFHlE59w=
+github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d h1:cjYzODY/XwmewqySkXH5DqpPy2z7HPiuu5qCTzGuxKQ=
+github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d/go.mod h1:17Ma5CyPr9CnXxAPusV0sUJXkSi9zz9Pp+uPEDf4yKQ=
 github.com/fxamacker/cbor/v2 v2.10.0 h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=
 github.com/fxamacker/cbor/v2 v2.10.0/go.mod h1:uSwlToFuT9BZAKRxxVm3qQC8DR4tlWl7D6pf20iRYH4=
 github.com/gofiber/fiber/v3 v3.7.0 h1:aF+GfB7nP9Dd0wVsv6wmr8675v66OGfjSyoDhPmvKEo=

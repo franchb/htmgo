@@ -4,8 +4,8 @@ go 1.27.5
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
-	github.com/franchb/htmgo/framework/v2 v2.1.6-0.20261214103327-fe1901b71f49
-	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214103327-fe1901b71f49
+	github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214104751-c8896013b40d
+	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.4-0.20261214104751-c8896013b40d
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/google/uuid v1.6.0
 	github.com/yuin/goldmark v1.8.6
