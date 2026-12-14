@@ -28,7 +28,7 @@ describe("alpine-compat extension", () => {
     expect(typeof ext.htmx_history_cache_before_save).toBe("function");
     expect(typeof ext.htmx_history_cache_after_restore).toBe("function");
     expect(typeof ext.htmx_after_swap).toBe("function");
-    expect(typeof ext.htmx_finally_request).toBe("function");
+    expect(typeof ext.htmx_finally_swap).toBe("function");
   });
 
   describe("init hook", () => {
@@ -145,28 +145,21 @@ describe("alpine-compat extension", () => {
       expect(flush).toHaveBeenCalledTimes(1);
     });
 
-    it("htmx_after_swap marks ctx._alpineFlushed = true", () => {
-      const ctx: any = {};
-      ext.htmx_before_swap(document.body, { tasks: [], ctx });
-      ext.htmx_after_swap(document.body, { ctx });
-      expect(ctx._alpineFlushed).toBe(true);
-    });
-
-    it("htmx_finally_request flushes if htmx_after_swap did not", () => {
+    it("htmx_finally_swap flushes if htmx_after_swap did not", () => {
       const ctx: any = {};
       ext.htmx_before_swap(document.body, { tasks: [], ctx });
       // No htmx_after_swap — simulate a short-circuited swap.
-      ext.htmx_finally_request(document.body, { ctx });
+      ext.htmx_finally_swap(document.body, { ctx });
       expect(flush).toHaveBeenCalledTimes(1);
     });
 
-    it("htmx_finally_request does NOT flush when ctx._alpineFlushed is already set", () => {
+    it("htmx_finally_swap does not flush a successful swap twice", () => {
       const ctx: any = {};
       ext.htmx_before_swap(document.body, { tasks: [], ctx });
       ext.htmx_after_swap(document.body, { ctx });
       expect(flush).toHaveBeenCalledTimes(1);
       flush.mockClear();
-      ext.htmx_finally_request(document.body, { ctx });
+      ext.htmx_finally_swap(document.body, { ctx });
       expect(flush).not.toHaveBeenCalled();
     });
 
@@ -176,15 +169,11 @@ describe("alpine-compat extension", () => {
       expect(deferMutations).not.toHaveBeenCalled();
     });
 
-    it("finally_request of a ctx that never entered before_swap does not release another ctx's deferral", () => {
-      // Concurrency regression: request A starts and enters before_swap;
-      // request B fails before any swap (e.g. network error), so htmx only
-      // fires finally_request on B. B's maybeFlush must NOT decrement A's
-      // deferCount and prematurely flush Alpine mutations.
+    it("finally_swap does not release another swap's deferral", () => {
       const ctxA: any = {};
       const ctxB: any = {}; // never passed to before_swap
       ext.htmx_before_swap(document.body, { tasks: [], ctx: ctxA });
-      ext.htmx_finally_request(document.body, { ctx: ctxB });
+      ext.htmx_finally_swap(document.body, { ctx: ctxB });
       expect(flush).not.toHaveBeenCalled();
       // A's own after_swap should still be able to flush.
       ext.htmx_after_swap(document.body, { ctx: ctxA });

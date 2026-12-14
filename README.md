@@ -47,7 +47,7 @@ new capabilities:
 
 - **Fiber v3 routing** — replaces `go-chi/chi/v5` with [`gofiber/fiber/v3`](https://github.com/gofiber/fiber). `RequestContext` wraps `fiber.Ctx`, and `AppOpts.FiberConfig` exposes the underlying Fiber config.
 - **htmx 4** — the bundled client supports colon-form events, explicit attribute inheritance through `Hx*Inherited` helpers, and extensions that register on import. The [JS manifest](framework/assets/js/package.json) pins the bundled version.
-- **Alpine.js integration** — a bundled `alpine-compat` htmx extension preserves Alpine state across morph swaps, plus a new `framework/ax/` Go package with Alpine directive builders that mirror `framework/hx/`.
+- **Optional Alpine.js integration** — load Alpine separately when you use the [Go directive builders](framework/ax/). The bundled `alpine-compat` extension preserves Alpine state across morph swaps. The [JS manifest](framework/assets/js/package.json) pins the Alpine version tested with the bundle.
 - **Tailwind CSS v4** — docs site and starter template migrated to Tailwind v4 (CSS-based config, no `tailwind.config.js`).
 - **Go 1.27.5** across all modules (up from 1.23).
 - **`/v2` module paths** — all library modules follow Go Semantic Import Versioning (e.g. `github.com/franchb/htmgo/framework/v2`). Install the CLI with `go install github.com/franchb/htmgo/cli/htmgo/v2@latest`.

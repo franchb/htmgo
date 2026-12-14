@@ -154,6 +154,13 @@ jobs:
         working-directory: framework/assets/js
         run: npm ci
 
+      - name: Check client types and rebuild the committed bundles
+        working-directory: framework/assets/js
+        run: |
+          npm run typecheck
+          npm run build
+          git diff --exit-code --stat -- ../dist/htmgo.js ../../../examples/minimal-htmgo/public/htmgo.js
+
       - name: vitest
         working-directory: framework/assets/js
         run: npm test

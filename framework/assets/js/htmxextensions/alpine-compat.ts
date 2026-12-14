@@ -2,25 +2,23 @@ import htmx from "htmx.org";
 
 // alpine-compat extension for htmx 4 — preserves Alpine.js state across
 // htmx morph swaps and round-trips state through htmx's history cache.
-// Hand-port of upstream `node_modules/htmx.org/dist/ext/hx-alpine-compat.js`
-// (htmx.org 4.0.0-beta2). Every hook self-gates on `window.Alpine?.*` so it
-// no-ops when Alpine is not loaded.
+// Based on htmx.org/dist/ext/hx-alpine-compat.js. Alpine is optional.
 
 let api: any;
 let deferCount = 0;
 
-// maybeFlush is a no-op unless this ctx is the one that incremented deferCount
-// in `htmx_before_swap`. Without this guard, a concurrent request that never
-// entered `before_swap` (e.g. network error) would decrement another request's
-// deferral on `finally_request`, prematurely flushing Alpine mutations while
-// the first request's swap is still pending.
+// A successful swap fires both after:swap and finally:swap. Release only
+// this swap's deferral, once, even when several swaps overlap.
 function maybeFlush(detail: any) {
   const ctx = detail?.ctx;
   if (!ctx?._alpineDeferred) return;
   ctx._alpineDeferred = false;
 
   if (deferCount > 0) deferCount--;
-  if (deferCount === 0 && (window as any).Alpine?.flushAndStopDeferringMutations) {
+  if (
+    deferCount === 0 &&
+    (window as any).Alpine?.flushAndStopDeferringMutations
+  ) {
     (window as any).Alpine.flushAndStopDeferringMutations();
   }
 }
@@ -47,7 +45,9 @@ htmx.registerExtension("alpine-compat", {
         oldNode?._x_bindings?.id &&
         (newNode?.hasAttribute?.(":id") || newNode?.hasAttribute?.("x-bind:id"))
       ) {
-        return oldNode instanceof Element && oldNode.tagName === newNode.tagName;
+        return (
+          oldNode instanceof Element && oldNode.tagName === newNode.tagName
+        );
       }
       return originalIsSoftMatch(oldNode, newNode);
     };
@@ -55,24 +55,19 @@ htmx.registerExtension("alpine-compat", {
 
   htmx_before_swap(_elt: any, detail: any) {
     const alpine = (window as any).Alpine;
-    if (!alpine?.closestDataStack || !alpine?.cloneNode || !alpine?.deferMutations) {
+    if (
+      !detail?.ctx ||
+      !alpine?.closestDataStack ||
+      !alpine?.cloneNode ||
+      !alpine?.deferMutations
+    ) {
       return;
     }
     if (deferCount === 0) {
       alpine.deferMutations();
     }
     deferCount++;
-    // Tag this ctx so only it can later call maybeFlush(). Without per-ctx
-    // ownership, a concurrent request's finally_request can release this
-    // request's deferral.
-    if (detail?.ctx) detail.ctx._alpineDeferred = true;
-
-    // Note: upstream iterates `detail.tasks` looking for innerMorph / outerMorph
-    // entries and resolves string targets to DOM nodes, but the loop body is a
-    // no-op in the upstream source (it just sets a local `target` that is never
-    // used). Preserved as a comment so future readers know why the loop is
-    // absent here.
-    // for (let task of detail.tasks) { if (innerMorph/outerMorph) { ... } }
+    detail.ctx._alpineDeferred = true;
   },
 
   htmx_before_morph_node(_elt: any, detail: any) {
@@ -114,7 +109,10 @@ htmx.registerExtension("alpine-compat", {
         // Alpine state can contain Proxies or circular references; skip this
         // element rather than crashing the history save for the whole page.
         try {
-          el.setAttribute("data-alpine-state", JSON.stringify(el._x_dataStack[0]));
+          el.setAttribute(
+            "data-alpine-state",
+            JSON.stringify(el._x_dataStack[0]),
+          );
         } catch {
           /* not serialisable — skip */
         }
@@ -141,11 +139,11 @@ htmx.registerExtension("alpine-compat", {
   },
 
   htmx_after_swap(_elt: any, detail: any) {
-    if (detail?.ctx) detail.ctx._alpineFlushed = true;
     maybeFlush(detail);
   },
 
-  htmx_finally_request(_elt: any, detail: any) {
-    if (!detail?.ctx?._alpineFlushed) maybeFlush(detail);
+  // Also covers cancelled or failed htmx.swap() calls outside a request.
+  htmx_finally_swap(_elt: any, detail: any) {
+    maybeFlush(detail);
   },
 });

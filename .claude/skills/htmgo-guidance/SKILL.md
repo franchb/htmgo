@@ -12,7 +12,7 @@ description: Use when writing Go code that uses github.com/franchb/htmgo/framewo
 htmgo is a lightweight Go web framework for server-rendered sites. The HTML builder composes pages and fragments in Go. The bundled htmx client handles HTTP requests and DOM updates, and Alpine.js is available for client-side state.
 
 - Use Go 1.27.5 or later and import the framework from `github.com/franchb/htmgo/framework/v2`. The HTTP layer uses Fiber v3.
-- The client bundle contains htmx 4.0.2. The starter app serves it at `/public/htmgo.js` with the default asset prefix. Apps can load Alpine.js independently. The bundled `alpine-compat` extension checks for Alpine before running its swap hooks. The docs use Alpine.js 3.15.11.
+- The starter app serves the htmx 4 bundle at `/public/htmgo.js` with the default asset prefix. Apps can load Alpine.js independently. The bundled `alpine-compat` extension checks for Alpine before running its swap hooks. The [JS manifest](../../../framework/assets/js/package.json) pins the bundled htmx version and the Alpine.js version used in compatibility tests.
 - The CLI can compile Tailwind CSS when `tailwind: true` is set in `htmgo.yml`. Go asset embedding depends on the application's build and asset setup.
 
 The Go packages used most often are `h` for rendering and routing, `hx` for htmx attributes, events, headers and triggers, and `ax` for Alpine directives. Import them below `github.com/franchb/htmgo/framework/v2`.
@@ -454,11 +454,11 @@ Add the Alpine CDN script to your layout’s `<head>`.
 
 ```go
 h.Head(
+    h.Script("/public/htmgo.js"),
     h.Tag("script",
-        h.Attribute("src", "https://unpkg.com/alpinejs@3.15.11/dist/cdn.min.js"),
+        h.Src("https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js"),
         h.Attribute("defer", ""),
     ),
-    h.Script("/public/htmgo.js"),
 )
 ```
 

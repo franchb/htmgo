@@ -4,6 +4,7 @@ const registered: Record<string, any> = {};
 vi.mock("htmx.org", () => ({
   default: {
     registerExtension: (n: string, e: any) => (registered[n] = e),
+    find: (_elt: Element, selector: string) => document.querySelector(selector),
     config: {} as any,
   },
 }));
@@ -11,12 +12,12 @@ vi.mock("htmx.org", () => ({
 function makeApi(attrs: Record<string, string>) {
   const triggered: Array<{ elt: any; name: string; detail: any }> = [];
   const api = {
-    getClosestAttributeValue: (_elt: any, name: string) => attrs[name] ?? null,
-    findThisElement: (elt: any) => elt,
-    querySelectorExt: (_elt: any, sel: string) => {
-      const el = document.querySelector(sel);
-      return el;
-    },
+    attributeValue: (
+      elt: Element,
+      name: string,
+      fallback: unknown,
+      collect: (value: string, owner: Element) => Element | null,
+    ) => name in attrs ? collect(attrs[name], elt) : fallback,
     triggerHtmxEvent: (elt: any, name: string, detail: any) => {
       triggered.push({ elt, name, detail });
     },

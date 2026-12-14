@@ -48,14 +48,15 @@ function getRespCodeTarget(elt: Element, respCodeNumber: number) {
 
   for (const p of attrPossibilities) {
     const attr = attrPrefix + p;
-    const attrValue = api.getClosestAttributeValue(elt, attr);
-    if (attrValue) {
-      if (attrValue === "this") {
-        return api.findThisElement(elt, attr);
-      } else {
-        return api.querySelectorExt(elt, attrValue);
-      }
-    }
+    // With :inherited, "this" refers to the element declaring the target.
+    const target = api.attributeValue(
+      elt,
+      attr,
+      undefined,
+      (selector: string, owner: Element) =>
+        selector === "this" ? owner : htmx.find(elt, selector),
+    );
+    if (target) return target;
   }
 
   return null;
