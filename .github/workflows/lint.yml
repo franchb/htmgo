@@ -38,6 +38,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27'
+          check-latest: true
           cache-dependency-path: ${{ matrix.module }}/go.sum
 
       - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
@@ -45,7 +46,7 @@ jobs:
           version: v2.15.0
           # Build from source with the Go set up above: golangci-lint refuses
           # to lint modules targeting a newer Go than it was built with, and
-          # the modules require go 1.27.0.
+          # the modules require go 1.27.5.
           install-mode: goinstall
           working-directory: ${{ matrix.module }}
           # Existing findings (mostly errcheck in cli/htmgo) are a backlog;

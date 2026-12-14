@@ -7,7 +7,7 @@ how to build and test it. Please also read the
 
 ## Prerequisites
 
-- Go 1.27.0 or newer
+- Go 1.27.5 or newer
 - Node.js and npm for JS tests and site builds. CI uses Node 22.x. On that line, the locked dependencies require 22.22.2 or newer.
 - Optional: [Task](https://taskfile.dev) for the examples' `Taskfile.yml`
 - Optional: Docker or Podman to build the release images

@@ -28,9 +28,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          # Must satisfy go.work (go 1.27.0); ">=1.20" resolved to 1.26.8 and the
-          # script failed with "go.work requires go >= 1.27.0".
           go-version: '1.27'
+          check-latest: true
 
       - name: Run update-htmgo-dep.go script
         run: go run tools/update-htmgo-dep.go
