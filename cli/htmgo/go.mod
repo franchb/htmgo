@@ -8,7 +8,7 @@ require (
 	github.com/franchb/htmgo/tools/html-to-htmgo/v2 v2.1.5-0.20261215142042-2f10ba31ed56
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/mod v0.43.0
+	golang.org/x/mod v0.44.0
 	golang.org/x/sys v0.50.0
 	golang.org/x/tools v0.53.0
 )
