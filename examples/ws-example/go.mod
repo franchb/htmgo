@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/franchb/htmgo/extensions/websocket/v2 v2.0.0-00010101000000-000000000000
-	github.com/franchb/htmgo/framework/v2 v2.1.7-0.20261214115438-6794fdba0f50
+	github.com/franchb/htmgo/framework/v2 v2.1.8-0.20261215142042-2f10ba31ed56
 	github.com/gofiber/fiber/v3 v3.7.0
 )
 
