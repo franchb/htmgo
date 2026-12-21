@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/franchb/htmgo/framework/v2 v2.1.8-0.20261215142042-2f10ba31ed56
-	github.com/gobwas/ws v1.5.0
+	github.com/gobwas/ws v1.6.1
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/puzpuzpuz/xsync/v3 v3.5.1
 	github.com/stretchr/testify v1.12.1
